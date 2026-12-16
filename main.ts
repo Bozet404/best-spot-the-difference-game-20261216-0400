@@ -160,6 +160,10 @@ function dossierRefusals(dir: string, root: 'game' | 'app', caps: DossierCaps): 
   return found;
 }
 
+/** Entry identity for The Night Market Lanterns, printed in the build log. */
+const ENTRY_TITLE = 'The Night Market Lanterns';
+console.error(`main.ts: handing in ${ENTRY_TITLE} (4 scenes, 28 differences)`);
+
 /** What main.ts prints on stderr when buildDossier refuses: every refusal dossierRefusals finds, then buildDossier's own words. */
 function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err: Error): string {
   let found: string[] = [];
