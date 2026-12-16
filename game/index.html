@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Night Market Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <div id="brand-mark" aria-hidden="true">🏮</div>
+    <div>
+      <h1>The Night Market Lanterns</h1>
+      <p id="tagline">Two pictures, seven sneaky changes. Find them all before the lanterns dim.</p>
+    </div>
+  </div>
+  <div id="hud" role="status" aria-live="polite">
+    <div class="hud-box"><span class="hud-label">Remaining</span><strong id="remaining">7</strong></div>
+    <div class="hud-box"><span class="hud-label">Found</span><strong id="found-count">0 / 7</strong></div>
+    <div class="hud-box"><span class="hud-label">Time</span><strong id="timer">0:00</strong></div>
+    <div class="hud-box"><span class="hud-label">Score</span><strong id="score">0</strong></div>
+    <div class="hud-box"><span class="hud-label">Streak</span><strong id="streak">×1</strong></div>
+  </div>
+</header>
+
+<nav id="scene-bar" aria-label="Choose a scene">
+  <button type="button" class="scene-btn is-active" data-scene="0">1 · Lantern Stall</button>
+  <button type="button" class="scene-btn" data-scene="1">2 · Noodle Cart</button>
+  <button type="button" class="scene-btn" data-scene="2">3 · River Dock</button>
+  <button type="button" class="scene-btn" data-scene="3">4 · Festival Stage</button>
+</nav>
+
+<main id="stage">
+  <section class="panel-wrap">
+    <h2 class="panel-title">Original</h2>
+    <div id="panel-a" class="panel" role="button" tabindex="0" aria-label="Original picture. Click a difference, or use arrow keys and Enter."></div>
+  </section>
+  <div id="versus" aria-hidden="true">vs</div>
+  <section class="panel-wrap">
+    <h2 class="panel-title">Altered</h2>
+    <div id="panel-b" class="panel" role="button" tabindex="0" aria-label="Altered picture. Click a difference, or use arrow keys and Enter."></div>
+  </section>
+  <div id="win-overlay" hidden>
+    <div id="win-card">
+      <div id="win-emoji" aria-hidden="true">🎉</div>
+      <h2 id="win-title">Scene complete!</h2>
+      <p id="win-detail">You found every difference.</p>
+      <div id="win-actions">
+        <button type="button" id="win-next">Next scene →</button>
+        <button type="button" id="win-replay">Replay this scene</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="progress-row">
+  <span id="progress-label">Progress</span>
+  <div id="dots" aria-hidden="true"></div>
+  <span id="message" role="status" aria-live="polite">Click either picture where they differ.</span>
+</div>
+
+<footer id="controls">
+  <button type="button" id="hint-btn">💡 Hint (<span id="hints-left">3</span> left)</button>
+  <button type="button" id="restart-btn">↻ Restart scene</button>
+  <button type="button" id="sound-btn" aria-pressed="true">🔊 Sound on</button>
+  <span id="howto">Wrong clicks add +5s and break your streak. Scenes grow trickier from stall to stage. Keyboard: Tab to a picture, arrows move the lantern cursor, Enter checks, H hints, R restarts, 1–4 switch scenes.</span>
+</footer>
+
+<script src="scenes.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
